@@ -37,7 +37,13 @@ class ReplyListener : NotificationListenerService() {
             for (action in actions) {
                 val remotes = action.getRemoteInputs() ?: continue
                 val remote = remotes.firstOrNull { it != null } ?: continue
-                val key = remote.key ?: continue
+                // RemoteInput.getKey() is a hidden API — read it via reflection;
+                // if blocked, skip: the agent can still reply by typing in-app.
+                val key = try {
+                    remote.javaClass.getMethod("getKey").invoke(remote) as? String
+                } catch (_: Throwable) {
+                    null
+                } ?: continue
                 if (title.isBlank() && body.isBlank()) continue
                 val snap = Snap(pkg, title, body.take(140), key, action.actionIntent)
                 synchronized(recent) {
@@ -52,7 +58,6 @@ class ReplyListener : NotificationListenerService() {
     }
 
     companion object {
-        @Volatile
         private val recent = ArrayDeque<Snap>()
 
         /** Find a reply-able notification for app hint + contact name. */

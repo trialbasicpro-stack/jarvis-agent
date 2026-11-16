@@ -76,8 +76,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun micOn(): Boolean =
-        ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-            == PackageManager.PERMISSION_GRANTED
+        ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED
 
     private fun keyOn(): Boolean =
         getSharedPreferences("agent_prefs", MODE_PRIVATE)

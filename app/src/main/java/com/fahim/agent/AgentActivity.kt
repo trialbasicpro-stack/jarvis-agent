@@ -298,7 +298,8 @@ class AgentActivity : AppCompatActivity() {
             )
         }
         tvLog.text = sb
-        findViewById<View>(R.id.scrollAgent).fullScroll(View.FOCUS_DOWN)
+        findViewById<android.widget.ScrollView>(R.id.scrollAgent)
+            .fullScroll(View.FOCUS_DOWN)
         refresh()
     }
 
