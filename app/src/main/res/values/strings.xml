@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fahim Agent</string>
+    <string name="service_desc">Fahim Agent control service: lets the AI agent see the screen and tap, type or navigate for you.</string>
+</resources>

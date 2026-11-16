@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scrollAgent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/card_bg"
+            android:fontFamily="monospace"
+            android:padding="10dp"
+            android:textColor="#A7F3D0"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnA1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/teal"
+                android:text="1 agent"
+                android:textColor="#06221E" />
+
+            <Button
+                android:id="@+id/btnA2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/secondary"
+                android:text="2 agents"
+                android:textColor="@color/ink" />
+
+            <Button
+                android:id="@+id/btnA3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@color/secondary"
+                android:text="3 agents"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lane1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/dot_bg"
+                android:backgroundTint="@color/teal" />
+
+            <EditText
+                android:id="@+id/etTask1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:hint="Task 1 for the teal agent…"
+                android:inputType="text"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/faint" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lane2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/dot_bg"
+                android:backgroundTint="@color/gold" />
+
+            <EditText
+                android:id="@+id/etTask2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:hint="Task 2 for the gold agent…"
+                android:inputType="text"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/faint" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lane3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/dot_bg"
+                android:backgroundTint="@color/magenta" />
+
+            <EditText
+                android:id="@+id/etTask3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:hint="Task 3 for the magenta agent…"
+                android:inputType="text"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/faint" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnMic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/deepbtn"
+                android:text="🎙 VOICE TASK"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@color/teal"
+                android:text="START"
+                android:textColor="#06221E"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="@color/danger"
+            android:text="STOP ALL AGENTS"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="LIVE LOG"
+            android:textColor="@color/dim"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/card_bg"
+            android:fontFamily="monospace"
+            android:gravity="bottom"
+            android:minHeight="200dp"
+            android:padding="10dp"
+            android:text="ready."
+            android:textColor="@color/dim"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="AI BRAIN (Gemini)"
+                android:textColor="@color/ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:hint="Gemini API key (aistudio.google.com)"
+                android:inputType="textPassword"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/faint" />
+
+            <EditText
+                android:id="@+id/etModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:hint="model — default gemini-2.5-flash"
+                android:inputType="text"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/faint" />
+
+            <EditText
+                android:id="@+id/etSteps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:hint="max steps per agent (30)"
+                android:inputType="number"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/faint" />
+
+            <CheckBox
+                android:id="@+id/cbVision"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="See screenshots (screen vision)"
+                android:textColor="@color/dim" />
+
+            <CheckBox
+                android:id="@+id/cbSpeak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Speak actions out loud"
+                android:textColor="@color/dim" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnCapture"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/secondary"
+                    android:text="SCREEN VISION"
+                    android:textColor="@color/ink" />
+
+                <Button
+                    android:id="@+id/btnNotif"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/secondary"
+                    android:text="REPLIES ACCESS"
+                    android:textColor="@color/ink" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ivPreview"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="12dp"
+            android:background="#000000"
+            android:contentDescription="latest screen frame seen by the agent"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Agents tap, type, open apps, search and reply through chat notifications. Password, OTP and payment screens are always refused. STOP also works from the running notification."
+            android:textColor="@color/faint"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

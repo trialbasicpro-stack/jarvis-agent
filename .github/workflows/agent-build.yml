@@ -1,0 +1,109 @@
+name: Fahim Agent build (sign + apk artifact)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/agent-build.yml"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Java 17 (AGP needs it)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Keystore bootstrap (decode committed key or flag first-run mint)
+        run: |
+          WS="$GITHUB_WORKSPACE"
+          mkdir -p "$WS/app" "$WS/builds"
+          if [ -f "$WS/builds/fahim-agent.jks.b64" ]; then
+            base64 -d "$WS/builds/fahim-agent.jks.b64" > "$WS/app/keystore.jks"
+            echo "KS_SOURCE=committed" >> "$GITHUB_ENV"
+          else
+            echo "KS_SOURCE=minted" >> "$GITHUB_ENV"
+          fi
+        env:
+          FAHIM_AGENT_KS_PASS: ${{ secrets.FAHIM_AGENT_KS_PASS }}
+
+      - name: Mint keystore on first run and commit its base64 backup
+        if: env.KS_SOURCE == 'minted'
+        run: |
+          WS="$GITHUB_WORKSPACE"
+          if [ -n "$FAHIM_AGENT_KS_PASS" ]; then
+            PASS="$FAHIM_AGENT_KS_PASS"
+          else
+            PASS=$(python3 -c "import secrets;print(secrets.token_hex(16))")
+          fi
+          echo "$PASS" > /tmp/FAHIM_AGENT_KS_PASS.txt
+          keytool -genkeypair -v -keystore "$WS/app/keystore.jks" \
+            -storetype JKS -storepass "$PASS" -keypass "$PASS" -alias fahimagent \
+            -keyalg RSA -keysize 2048 -validity 10950 \
+            -dname "CN=Fahim Agent, O=fahim, C=IN"
+          base64 -w0 "$WS/app/keystore.jks" > "$WS/builds/fahim-agent.jks.b64"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add builds/fahim-agent.jks.b64
+          git commit -q -m "fahim-agent - mint signing keystore (base64 backup)" || echo "nothing to commit"
+          git push origin HEAD:main || git push --force origin HEAD:main
+        env:
+          FAHIM_AGENT_KS_PASS: ${{ secrets.FAHIM_AGENT_KS_PASS }}
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build signed release APK
+        run: |
+          WS="$GITHUB_WORKSPACE"
+          gradle --no-daemon assembleRelease
+          ls -la "$WS/app/build/outputs/apk/release/"
+
+      - name: Verify signature + publish sha256
+        run: |
+          WS="$GITHUB_WORKSPACE"
+          OUT="$WS/app/build/outputs/apk/release/app-release.apk"
+          [ -f "$OUT" ] || { echo "no apk produced"; exit 1; }
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort | tail -1)"
+          "$APKSIGNER" verify --print-certs "$OUT"
+          sha256sum "$OUT"
+
+      - name: Stash pass for secret-backup artifact (first run only)
+        if: env.KS_SOURCE == 'minted'
+        run: |
+          mkdir -p /tmp/kszip
+          cp /tmp/FAHIM_AGENT_KS_PASS.txt /tmp/kszip/FAHIM_AGENT_KS_PASS.txt
+          cd /tmp/kszip && zip -q ks-secret.zip FAHIM_AGENT_KS_PASS.txt
+
+      - name: Upload APK artifact (retention 3)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fahim-Agent-v1.0
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 3
+
+      - name: Upload keystore pass artifact (first run only)
+        if: env.KS_SOURCE == 'minted'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ks-secret
+          path: /tmp/kszip/ks-secret.zip
+          retention-days: 3
