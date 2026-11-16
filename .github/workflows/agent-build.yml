@@ -37,6 +37,8 @@ jobs:
           if [ -f "$WS/builds/fahim-agent.jks.b64" ]; then
             base64 -d "$WS/builds/fahim-agent.jks.b64" > "$WS/app/keystore.jks"
             echo "KS_SOURCE=committed" >> "$GITHUB_ENV"
+            # make the pass visible to every later step (gradle reads getenv)
+            echo "FAHIM_AGENT_KS_PASS=$FAHIM_AGENT_KS_PASS" >> "$GITHUB_ENV"
           else
             echo "KS_SOURCE=minted" >> "$GITHUB_ENV"
           fi
@@ -53,6 +55,7 @@ jobs:
             PASS=$(python3 -c "import secrets;print(secrets.token_hex(16))")
           fi
           echo "$PASS" > /tmp/FAHIM_AGENT_KS_PASS.txt
+          echo "FAHIM_AGENT_KS_PASS=$PASS" >> "$GITHUB_ENV"
           keytool -genkeypair -v -keystore "$WS/app/keystore.jks" \
             -storetype JKS -storepass "$PASS" -keypass "$PASS" -alias fahimagent \
             -keyalg RSA -keysize 2048 -validity 10950 \
